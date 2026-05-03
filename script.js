@@ -61,7 +61,7 @@ const games = [
     category: "Shooter",
     description: "Classic first-person shooter",
     thumbnail: "images/DOOM (1993).jpg",
-    iframeUrl: "games/WebDOOM-master/public/index.html"
+    iframeUrl: "https://ustymukhman.github.io/WebDOOM/public/"
   }
 ];
 
