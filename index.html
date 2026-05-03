@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retro Vault - Classic Game Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Landing Page Section -->
+  <section class="landing-section">
+    <!-- Simple login and register buttons in top-left -->
+    
+    <div class="landing-content">
+      <div class="landing-text">
+        <h1 class="landing-title">RETRO VAULT</h1>
+        <p class="landing-subtitle">Classic Gaming Reimagined</p>
+        <p class="landing-description">Step back in time and experience the golden age of gaming with our curated collection of retro classics.</p>
+        <button class="cta-button" onclick="scrollToGames()">EXPLORE GAMES</button>
+      </div>
+      <div class="landing-visual">
+        <img src="images/Retro Gaming _ SNES.jpg" alt="Retro Gaming" class="landing-image">
+        <div class="floating-images">
+          <img src="images/pacman.jpg" alt="Pac-Man" class="float-image float-1">
+          <img src="images/mario1.jpg" alt="Mario" class="float-image float-2">
+          <img src="images/sonic.jpg" alt="Sonic" class="float-image float-3">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D Image Marquee -->
+  <section class="marquee-section">
+    <div class="marquee-container">
+      <div class="marquee-3d">
+        <div class="marquee-column">
+          <img src="images/pacman.jpg" alt="Pac-Man" class="marquee-image">
+          <img src="images/mario1.jpg" alt="Mario" class="marquee-image">
+          <img src="images/sonic.jpg" alt="Sonic" class="marquee-image">
+          <img src="images/bomberman.jpg" alt="Bomberman" class="marquee-image">
+          <img src="images/minesweaper.jpg" alt="Minesweeper" class="marquee-image">
+          <img src="images/tic tac toe.jpg" alt="Tic Tac Toe" class="marquee-image">
+        </div>
+        <div class="marquee-column">
+          <img src="images/DOOM (1993).jpg" alt="DOOM" class="marquee-image">
+          <img src="images/tertis.jpg" alt="Tetris" class="marquee-image">
+          <img src="images/mm.jpg" alt="Game" class="marquee-image">
+          <img src="images/download.jpg" alt="Game" class="marquee-image">
+          <img src="images/download (1).jpg" alt="Game" class="marquee-image">
+          <img src="images/download (2).jpg" alt="Game" class="marquee-image">
+        </div>
+        <div class="marquee-column">
+          <img src="images/download (3).jpg" alt="Game" class="marquee-image">
+          <img src="images/download (4).jpg" alt="Game" class="marquee-image">
+          <img src="images/download (5).jpg" alt="Game" class="marquee-image">
+          <img src="images/download (6).jpg" alt="Game" class="marquee-image">
+          <img src="images/Screenshot 2026-03-08 065256.png" alt="Game" class="marquee-image">
+          <img src="images/Retro Gaming _ SNES.jpg" alt="Retro Gaming" class="marquee-image">
+        </div>
+        <div class="marquee-column">
+          <img src="images/PlayStation wallpaper.jpg" alt="PlayStation" class="marquee-image">
+          <img src="images/wall2.jpg" alt="Wallpaper" class="marquee-image">
+          <img src="images/wallpaper.jpg" alt="Wallpaper" class="marquee-image">
+          <img src="images/games diplay background.jpg" alt="Background" class="marquee-image">
+          <img src="images/lorenzo-herrera-p0j-mE6mGo4-unsplash.jpg" alt="Background" class="marquee-image">
+          <img src="images/xenia-radchenko-ezEn4jYrVYQ-unsplash.jpg" alt="Background" class="marquee-image">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Separator -->
+  <div class="page-separator">
+    <div class="separator-line"></div>
+    <div class="separator-text">
+      <span class="separator-icon">🎮</span>
+      <span class="separator-label">GAME LIBRARY</span>
+      <span class="separator-icon">🎮</span>
+    </div>
+    <div class="separator-line"></div>
+  </div>
+
+  <!-- Nice Navbar for Games Section -->
+  <nav class="games-navbar">
+    <div class="navbar-logo">RETRO VAULT</div>
+    <div class="navbar-controls">
+      <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+      <div class="music-controls">
+        <button id="music-toggle" class="music-btn">🔊 Music</button>
+      </div>
+    </div>
+  </nav>
+
+  <nav class="tab-bar">
+    <button class="tab active" data-category="All">All</button>
+    <button class="tab" data-category="Action">Action</button>
+    <button class="tab" data-category="Platformer">Platformer</button>
+    <button class="tab" data-category="Puzzle">Puzzle</button>
+    <button class="tab" data-category="Shooter">Shooter</button>
+    <button class="tab" data-category="RPG">RPG</button>
+    <button class="tab" data-category="Sports">Sports</button>
+  </nav>
+
+  <!-- Retro Grid Background -->
+  <canvas id="retro-grid" class="retro-grid"></canvas>
+
+  <main class="games-container">
+    <div id="games-grid" class="games-grid">
+      <!-- Game cards rendered by JavaScript -->
+    </div>
+  </main>
+
+  <div id="game-modal" class="modal">
+    <div id="modal-content" class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title"></h2>
+        <button id="modal-close" class="modal-close" aria-label="Close">X</button>
+      </div>
+      <div class="modal-arcade-frame">
+        
+        <!-- Put your old computer image in images/ as display-background.png (or rename yours to match) -->
+        <img id="display-bg" class="display-bg" src="images/games diplay background" alt="Arcade display">
+        <div class="modal-screen-area">
+          <iframe id="game-iframe" class="game-iframe" src="" title="Game"></iframe>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="fullscreen-btn" class="fullscreen-btn">⛶ FULLSCREEN</button>
+        <button id="exit-game-btn" class="exit-game-btn">EXIT GAME</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="retro-grid.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
